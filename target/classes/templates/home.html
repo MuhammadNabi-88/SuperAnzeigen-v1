@@ -1,0 +1,64 @@
+<!doctype html>
+<html
+  xmlns:th="http://www.thymeleaf.org"
+  th:replace="~{layout :: layout(~{::section})}"
+>
+  <section>
+    <div class="hero">
+      <h1>Finde, was du <span>liebst.</span></h1>
+      <p>Über 100.000 Anzeigen in deiner Nähe. Kostenlos in 30 Sekunden.</p>
+      <form class="searchbar" action="/suche" method="get">
+        <input
+          type="text"
+          name="q"
+          placeholder="Was suchst du? z.B. Golf, iPhone..."
+        />
+        <input type="text" name="ort" placeholder="Ort / PLZ" />
+        <button>Finden</button>
+      </form>
+      <div class="hero-stats">
+        <span>✅ 100% Kostenlos</span><span>⚡ In 30 Sek. online</span
+        ><span>📷 Bis zu 10 Fotos</span>
+      </div>
+    </div>
+    <div class="container">
+      <div class="cat-bar">
+        <a href="/suche?category=Alle">✨ Alle</a
+        ><a href="/suche?category=Auto">🚗 Auto</a
+        ><a href="/suche?category=Möbel & Haushalt">🛋️ Möbel</a
+        ><a href="/suche?category=Immobilien">🏠 Immobilien</a
+        ><a href="/suche?category=Elektronik">📱 Elektronik</a
+        ><a href="/suche?category=Mode">👗 Mode</a
+        ><a href="/suche?category=Jobs">💼 Jobs</a>
+      </div>
+      <h2>🔥 Top-Anzeigen</h2>
+      <div class="grid">
+        <article class="card" th:each="a : ${listings}">
+          <a th:href="@{/anzeige/{id}(id=${a.id})}">
+            <div class="card-img">
+              <img th:src="${a.firstImage}" th:alt="${a.title}" /><span
+                class="card-count"
+                th:text="'📷 ' + ${a.imageUrls.size()}"
+              ></span>
+            </div>
+            <div class="card-body">
+              <h3 th:text="${a.title}">Titel</h3>
+              <p
+                class="card-cat"
+                th:text="${a.category} + ' • ' + ${a.condition}"
+              ></p>
+              <div class="card-bottom">
+                <b class="price" th:text="${a.price} + ' €'">0 €</b
+                ><span th:text="'📍 ' + ${a.city}"></span>
+              </div>
+            </div>
+          </a>
+        </article>
+      </div>
+      <div th:if="${#lists.isEmpty(listings)}" class="empty">
+        <h3>Noch keine Anzeigen</h3>
+        <p>Sei der Erste! <a href="/erstellen">Jetzt inserieren</a></p>
+      </div>
+    </div>
+  </section>
+</html>

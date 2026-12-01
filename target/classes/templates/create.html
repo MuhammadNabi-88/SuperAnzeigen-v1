@@ -1,0 +1,67 @@
+<!doctype html>
+<html
+  xmlns:th="http://www.thymeleaf.org"
+  th:replace="~{layout :: layout(~{::section})}"
+>
+  <section class="container narrow">
+    <h1>Anzeige erstellen</h1>
+    <p class="subtitle">Kostenlos & in 30 Sekunden online. Bis zu 10 Fotos.</p>
+    <form
+      class="form"
+      action="/erstellen"
+      method="post"
+      enctype="multipart/form-data"
+      th:object="${listing}"
+    >
+      <label>Titel *</label
+      ><input th:field="*{title}" placeholder="z.B. VW Golf 8" required />
+      <div class="form-row">
+        <div>
+          <label>Preis (€) *</label
+          ><input type="number" step="0.01" th:field="*{price}" required />
+        </div>
+        <div>
+          <label>Kategorie</label
+          ><select th:field="*{category}">
+            <option>Auto</option>
+            <option>Immobilien</option>
+            <option>Elektronik</option>
+            <option>Möbel & Haushalt</option>
+            <option>Mode</option>
+            <option>Jobs</option>
+            <option>Sport</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row">
+        <div>
+          <label>Ort</label
+          ><input th:field="*{city}" placeholder="Reutlingen" />
+        </div>
+        <div>
+          <label>Zustand</label
+          ><select th:field="*{condition}">
+            <option>Neu</option>
+            <option>Wie neu</option>
+            <option>Gebraucht</option>
+          </select>
+        </div>
+      </div>
+      <label>Beschreibung</label
+      ><textarea
+        rows="5"
+        th:field="*{description}"
+        placeholder="Beschreibe deine Anzeige..."
+      ></textarea>
+      <label>Fotos (bis zu 10)</label
+      ><input
+        type="file"
+        name="files"
+        multiple
+        accept="image/*"
+        class="upload-box"
+      />
+      <button class="btn-primary full">Kostenlos veröffentlichen 🚀</button>
+    </form>
+  </section>
+</html>

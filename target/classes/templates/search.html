@@ -1,0 +1,62 @@
+<!doctype html>
+<html
+  xmlns:th="http://www.thymeleaf.org"
+  th:replace="~{layout :: layout(~{::section})}"
+>
+  <section class="container">
+    <form class="searchbar" action="/suche" method="get">
+      <input
+        type="text"
+        name="q"
+        th:value="${q}"
+        placeholder="Was suchst du?"
+      />
+      <input type="text" name="ort" th:value="${ort}" placeholder="Ort" />
+      <button>Finden</button>
+    </form>
+    <div class="search-layout">
+      <aside class="filter">
+        <form action="/suche" method="get">
+          <h3>Filter</h3>
+          <label>Kategorie</label>
+          <select name="category">
+            <option>Alle</option>
+            <option>Auto</option>
+            <option>Immobilien</option>
+            <option>Elektronik</option>
+            <option>Möbel & Haushalt</option>
+            <option>Mode</option>
+            <option>Jobs</option>
+            <option>Sport</option>
+          </select>
+          <label>Preis Von</label
+          ><input type="number" name="min" th:value="${min}" />
+          <label>Preis Bis</label
+          ><input type="number" name="max" th:value="${max}" />
+          <button class="btn-primary full">Filtern</button>
+        </form>
+      </aside>
+      <div class="search-results">
+        <p th:text="${listings.size()} + ' Anzeigen gefunden'"></p>
+        <div class="grid">
+          <article class="card" th:each="a : ${listings}">
+            <a th:href="@{/anzeige/{id}(id=${a.id})}"
+              ><div class="card-img">
+                <img th:src="${a.firstImage}" /><span
+                  class="card-count"
+                  th:text="'📷 ' + ${a.imageUrls.size()}"
+                ></span>
+              </div>
+              <div class="card-body">
+                <h3 th:text="${a.title}"></h3>
+                <div class="card-bottom">
+                  <b class="price" th:text="${a.price} + ' €'"></b
+                  ><span th:text="${a.city}"></span>
+                </div></div
+            ></a>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+</html>

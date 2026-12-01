@@ -1,0 +1,10 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: layout(~{::section})}">
+<section class="container narrow auth-page">
+    <h1>Willkommen bei SuperAnzeigen</h1>
+    <p th:if="${error}" th:text="${error}" style="color:red"></p>
+    <form class="form" action="/login" method="post"><label>E-Mail</label><input type="email" name="email" required><label>Passwort</label><input type="password" name="password" required><button class="btn-primary full">Einloggen</button></form>
+    <hr><h3>Noch kein Konto? Registrieren</h3>
+    <form class="form" action="/register" method="post"><input name="name" placeholder="Dein Name" required><input type="email" name="email" placeholder="E-Mail" required><input type="password" name="password" placeholder="Passwort" required><button class="btn-ghost full">Registrieren</button></form>
+</section>
+</html>

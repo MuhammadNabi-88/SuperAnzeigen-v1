@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:fragment="layout(content)">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SuperAnzeigen 🟢 Kostenlos inserieren</title>
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<header class="header">
+    <div class="header-inner">
+        <a href="/" class="logo"><span class="logo-mark">S</span><span class="logo-text">Super<span>Anzeigen</span></span></a>
+        <nav class="header-nav">
+            <a href="/">Start</a><a href="/suche">Entdecken</a><a href="/about">Über uns</a>
+        </nav>
+        <div class="header-actions">
+            <span th:if="${session.user}" th:text="'Hi, ' + ${session.user.name}"></span>
+            <a th:if="${session.user}" href="/meine" class="btn-ghost">Meine Anzeigen</a>
+            <a th:if="${session.user}" href="/logout" class="btn-ghost">Logout</a>
+            <a th:unless="${session.user}" href="/login" class="btn-ghost">Einloggen</a>
+            <a href="/erstellen" class="btn-primary">+ Kostenlos inserieren</a>
+        </div>
+    </div>
+</header>
+<main th:replace="${content}"></main>
+<footer class="footer">
+    <div class="footer-inner">
+        <div><span class="logo"><span class="logo-mark">S</span><span class="logo-text">Super<span>Anzeigen</span></span></span><p>Dein moderner Marktplatz.</p></div>
+        <div><h4>Entdecken</h4><a href="/suche?category=Auto">Auto</a><a href="/suche?category=Immobilien">Immobilien</a><a href="/suche?category=Elektronik">Elektronik</a></div>
+        <div><h4>Service</h4><a href="/about">Über uns</a><a href="/erstellen">Inserieren</a></div>
+    </div>
+    <p class="footer-copy">© 2026 SuperAnzeigen</p>
+</footer>
+</body>
+</html>

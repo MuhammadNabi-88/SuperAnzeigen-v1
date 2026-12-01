@@ -1,0 +1,48 @@
+<!doctype html>
+<html
+  xmlns:th="http://www.thymeleaf.org"
+  th:replace="~{layout :: layout(~{::section})}"
+>
+  <section class="container detail">
+    <a href="/" class="btn-ghost">← Zurück</a>
+    <div class="detail-layout">
+      <div class="gallery">
+        <img
+          class="gallery-main"
+          th:src="${a.firstImage}"
+          th:alt="${a.title}"
+          id="mainImg"
+        />
+        <div class="gallery-thumbs">
+          <img
+            th:each="img : ${a.imageUrls}"
+            th:src="${img}"
+            class="thumb"
+            onclick="document.getElementById('mainImg').src = this.src"
+          />
+        </div>
+      </div>
+      <aside class="detail-side">
+        <span class="chip" th:text="${a.category}"></span>
+        <h1 th:text="${a.title}"></h1>
+        <p class="detail-price" th:text="${a.price} + ' €'"></p>
+        <p th:text="'📍 ' + ${a.city} + ' • ' + ${a.condition}"></p>
+        <p th:text="'👤 ' + ${a.sellerName}"></p>
+        <a th:href="'mailto:' + ${a.sellerEmail}" class="btn-primary full"
+          >💬 Nachricht schreiben</a
+        >
+        <form
+          th:action="@{/loeschen/{id}(id=${a.id})}"
+          method="post"
+          th:if="${session.user != null && (session.user.email == a.sellerEmail || session.user.email == 'admin@superanzeigen.de')}"
+        >
+          <button class="btn-danger full">🗑️ Löschen</button>
+        </form>
+      </aside>
+    </div>
+    <div class="detail-desc">
+      <h3>Beschreibung</h3>
+      <p th:text="${a.description}"></p>
+    </div>
+  </section>
+</html>
