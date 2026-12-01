@@ -13,9 +13,9 @@
 
 | | Link |
 | --- | --- |
-| **🌐 Live Website** | **https://superanzeigen.onrender.com** |
-| **💻 Source Code** | https://github.com/YOUR-GITHUB-USERNAME/superanzeigen |
-| **📄 Domain** | https://superanzeigen.de |
+| **🌐 Live Website** | ** https://superanzeigen-v1.onrender.com/  ** |
+| **💻 Source Code** | https://github.com/MuhammadNabi-88/SuperAnzeigen-v1|
+| **📄 Domain** | https://superanzeigen-v1.onrender.com/|
 
 ---
 
@@ -180,7 +180,7 @@ Image compression & Cloud Storage (AWS S3 / Supabase Storage)
 Email verification & Password reset
 Map view with location search
 
-👨‍💻 AuthorYour Name
+👨‍💻 Muhammad Nabi
 
 Full-Stack Developer | Java / Spring Boot
 💻 GitHub: https://github.com/######
