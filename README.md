@@ -72,29 +72,31 @@ This is the exact stack used by many German companies for stable, maintainable e
 
 superanzeigen/
 ├── src/main/java/com/superanzeigen/
-│   ├── SuperanzeigenApplication.java   # Entry Point
-│   ├── controller/                     # MVC Controllers
-│   │   ├── HomeController.java         # Home & Search
-│   │   ├── ListingController.java      # Create / Detail / Delete + Image Upload
-│   │   └── AuthController.java         # Login / Register / Logout
-│   ├── model/                          # JPA Entities
-│   │   ├── Listing.java                # Ad + Image List
-│   │   └── User.java                   # User
-│   └── repository/                     # Spring Data JPA
+│   ├── SuperanzeigenApplication.java
+│   ├── controller/                 
+│   │   ├── HomeController.java
+│   │   ├── ListingController.java
+│   │   └── AuthController.java  
+│   ├── model/               
+│   │   ├── Listing.java           
+│   │   └── User.java               
+│   └── repository/               
 │       ├── ListingRepository.java
 │       └── UserRepository.java
 ├── src/main/resources/
-│   ├── application.properties          # Config (DB, Port, Upload)
-│   ├── static/css/style.css            # Modern, Responsive Plain CSS
-│   └── templates/                      # Thymeleaf Views
-│       ├── layout.html                 # Header / Footer / Logo
-│       ├── home.html                   # Hero + Top Ads
-│       ├── search.html                 # Search + Filter + Grid
-│       ├── detail.html                 # Gallery + Seller Info
-│       ├── create.html                 # Create Ad Form
-│       ├── login.html                  # Login / Register
+│   ├── application.properties     
+│   ├── static/css/style.css
+│   └── templates/
+│       ├── layout.html
+│       ├── home.html                   
+│       ├── search.html           
+│       ├── detail.html            
+│       ├── create.html
+│       ├── login.html 
 │       └── about.html
-└── pom.xml                             # Maven Dependencies
+└── pom.xml                             
+
+# Maven Dependencies
 
 
 
